@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="118" viewBox="0 0 1280 118" role="img" aria-label="13 · Legal y licencia">
+<title>13 · Legal y licencia</title>
+<defs>
+<radialGradient id="bgr" cx=".85" cy="0" r="1.25">
+  <stop offset="0" stop-color="#16361d"/><stop offset=".5" stop-color="#0a0d0b"/><stop offset="1" stop-color="#060807"/>
+</radialGradient>
+<radialGradient id="core" cx=".5" cy=".45" r=".6">
+  <stop offset="0" stop-color="#e9ffb8"/><stop offset=".35" stop-color="#9dff2e"/>
+  <stop offset=".8" stop-color="#36c20f"/><stop offset="1" stop-color="#1c7a06"/>
+</radialGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#16231a"/><stop offset="1" stop-color="#0d120f"/>
+</linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M40 0H0V40" fill="none" stroke="#7dff3a" stroke-opacity=".05"/>
+</pattern>
+<pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse">
+  <path d="M0 1H6" stroke="#7dff3a" stroke-opacity=".035"/>
+</pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="6" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#7dff3a"/>
+</marker>
+<linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#3ddc97" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></linearGradient></defs>
+<style>
+@keyframes pulse { 0%,100% { opacity: .35 } 50% { opacity: .95 } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes sweep { from { transform: translateX(-600px) skewX(-20deg) } to { transform: translateX(1900px) skewX(-20deg) } }
+@keyframes dash { to { stroke-dashoffset: -32 } }
+@keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.pulse { animation: pulse 3.2s ease-in-out infinite }
+.float { animation: float 6s ease-in-out infinite }
+.d1 { animation-delay: -1.5s } .d2 { animation-delay: -3s } .d3 { animation-delay: -4.5s }
+.sweep { animation: sweep 9s linear infinite }
+.flow { stroke-dasharray: 10 6; animation: dash 1.1s linear infinite }
+.blink { animation: blink 2.4s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<clipPath id="sc"><rect x="2" y="2" width="1276" height="114" rx="26"/></clipPath>
+<rect x="2" y="2" width="1276" height="114" rx="26" fill="url(#panel)"/>
+<g clip-path="url(#sc)"><rect width="1280" height="118" fill="url(#grid)"/><rect width="1280" height="118" fill="url(#scan)"/></g>
+<rect x="2" y="2" width="1276" height="114" rx="26" fill="none" stroke="#7dff3a" stroke-opacity=".45" stroke-width="2.5"/>
+<path d="M1151.8 98V53.2L1148.8 57H1130.1L1151.3 31.8H1165.9V98ZM1188.3 98Q1184.6 98 1181.6 96.2Q1178.6 94.3 1176.7 91.3Q1174.9 88.3 1174.9 84.7V79.5H1189V83.9Q1189 83.9 1189 83.9Q1189 83.9 1189 83.9H1225.9Q1225.9 83.9 1225.9 83.9Q1225.9 83.9 1225.9 83.9V71.7Q1225.9 71.7 1225.9 71.7Q1225.9 71.7 1225.9 71.7H1185.7V57.6H1223.4Q1223.4 57.6 1223.4 57.6Q1223.4 57.6 1223.4 57.6V45.8Q1223.4 45.8 1223.4 45.8Q1223.4 45.8 1223.4 45.8H1189Q1189 45.8 1189 45.8Q1189 45.8 1189 45.8V51H1174.9V45.1Q1174.9 41.4 1176.7 38.4Q1178.5 35.4 1181.6 33.6Q1184.6 31.8 1188.3 31.8H1224.1Q1227.8 31.8 1230.8 33.6Q1233.9 35.3 1235.7 38.4Q1237.4 41.4 1237.4 45.1V58.3Q1237.4 59.4 1237.3 60.5Q1237.2 61.7 1236.9 62.6Q1238.3 64.2 1239.1 66.4Q1239.9 68.6 1239.9 71V84.7Q1239.9 88.3 1238.1 91.3Q1236.3 94.3 1233.3 96.2Q1230.2 98 1226.6 98H1188.3Z" fill="#3ddc97" opacity=".13"/>
+<rect x="22" y="20" width="78" height="78" rx="18" fill="#3ddc97" fill-opacity=".07" stroke="#3ddc97" stroke-opacity=".8" stroke-width="2"/>
+<g class="pulse" filter="url(#glow)"><polygon points="61,40 81,74.7 41,74.7" fill="none" stroke="#3ddc97" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g>
+<polygon points="61,40 81,74.7 41,74.7" fill="none" stroke="#3ddc97" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M128.2 64V36.6H134.1V58.1H155.5V64ZM160.3 64V36.6H185.6V42.6H166.3V47.4H181.8V53.3H166.3V58.1H185.6V64ZM197.5 64Q195.9 64 194.6 63.2Q193.4 62.5 192.6 61.2Q191.8 59.9 191.8 58.4V42.3Q191.8 40.7 192.6 39.4Q193.4 38.2 194.6 37.4Q195.9 36.6 197.5 36.6H213.5Q215.1 36.6 216.4 37.4Q217.6 38.2 218.4 39.4Q219.2 40.7 219.2 42.3V44.8H213.2V42.6Q213.2 42.6 213.2 42.6Q213.2 42.6 213.2 42.6H197.7Q197.7 42.6 197.7 42.6Q197.7 42.6 197.7 42.6V58.1Q197.7 58.1 197.7 58.1Q197.7 58.1 197.7 58.1H213.2Q213.2 58.1 213.2 58.1Q213.2 58.1 213.2 58.1V54H207.3V48H219.2V58.4Q219.2 59.9 218.4 61.2Q217.6 62.5 216.4 63.2Q215.1 64 213.5 64ZM226 64V42.3Q226 40.7 226.7 39.4Q227.5 38.2 228.8 37.4Q230 36.6 231.6 36.6H247.7Q249.2 36.6 250.5 37.4Q251.8 38.2 252.5 39.4Q253.3 40.7 253.3 42.3V64H247.3V55.2H231.8V64H226ZM231.8 49.3H247.3V42.6Q247.3 42.6 247.3 42.6Q247.3 42.6 247.3 42.6H231.8Q231.8 42.6 231.8 42.6Q231.8 42.6 231.8 42.6V49.3ZM260.2 64V36.6H266.1V58.1H287.5V64ZM317.2 64V53.8L304.5 36.6H311.5L320.1 47.4L328.7 36.6H335.8L323.1 53.8V64ZM354.9 64V36.6H360.8V58.1H382.2V64ZM386 64V36.6H391.8V64ZM403.2 64Q401.6 64 400.4 63.2Q399.1 62.5 398.3 61.2Q397.6 59.9 397.6 58.4V42.3Q397.6 40.7 398.3 39.4Q399.1 38.2 400.4 37.4Q401.6 36.6 403.2 36.6H424.9V42.6H404.7Q404.1 42.6 403.8 42.9Q403.5 43.2 403.5 43.8V56.8Q403.5 57.4 403.8 57.7Q404.1 58.1 404.7 58.1H424.9V64ZM431.4 64V36.6H456.7V42.6H437.4V47.4H452.9V53.3H437.4V58.1H456.7V64ZM462.9 64V36.6H469L484.3 54.9V36.6H490.3V64H484.2L468.8 45.7V64ZM502.7 64Q501.1 64 499.8 63.2Q498.6 62.5 497.8 61.2Q497 59.9 497 58.4V42.3Q497 40.7 497.8 39.4Q498.6 38.2 499.8 37.4Q501.1 36.6 502.7 36.6H524.3V42.6H504.2Q503.6 42.6 503.3 42.9Q502.9 43.2 502.9 43.8V56.8Q502.9 57.4 503.3 57.7Q503.6 58.1 504.2 58.1H524.3V64ZM529.8 64V36.6H535.6V64ZM541.5 64V42.3Q541.5 40.7 542.2 39.4Q543 38.2 544.3 37.4Q545.6 36.6 547.1 36.6H563.2Q564.7 36.6 566 37.4Q567.3 38.2 568.1 39.4Q568.8 40.7 568.8 42.3V64H562.9V55.2H547.4V64H541.5ZM547.4 49.3H562.9V42.6Q562.9 42.6 562.9 42.6Q562.9 42.6 562.9 42.6H547.4Q547.4 42.6 547.4 42.6Q547.4 42.6 547.4 42.6V49.3Z" fill="#e3e6ea" />
+<text x="128" y="95" font-family="'Segoe UI','Noto Sans','DejaVu Sans',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#8d96a0" text-anchor="start" >Úsalo solo con tus propias copias</text>
+<rect x="595" y="47" width="455" height="2" rx="1" fill="url(#sl)"/>
+</svg>

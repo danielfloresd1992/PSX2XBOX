@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="52" viewBox="0 0 246 52" role="img" aria-label="Cómo funciona">
+<title>Cómo funciona</title>
+<defs>
+<radialGradient id="bgr" cx=".85" cy="0" r="1.25">
+  <stop offset="0" stop-color="#16361d"/><stop offset=".5" stop-color="#0a0d0b"/><stop offset="1" stop-color="#060807"/>
+</radialGradient>
+<radialGradient id="core" cx=".5" cy=".45" r=".6">
+  <stop offset="0" stop-color="#e9ffb8"/><stop offset=".35" stop-color="#9dff2e"/>
+  <stop offset=".8" stop-color="#36c20f"/><stop offset="1" stop-color="#1c7a06"/>
+</radialGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#16231a"/><stop offset="1" stop-color="#0d120f"/>
+</linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M40 0H0V40" fill="none" stroke="#7dff3a" stroke-opacity=".05"/>
+</pattern>
+<pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse">
+  <path d="M0 1H6" stroke="#7dff3a" stroke-opacity=".035"/>
+</pattern>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="6" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#7dff3a"/>
+</marker>
+</defs>
+<style>
+@keyframes pulse { 0%,100% { opacity: .35 } 50% { opacity: .95 } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes sweep { from { transform: translateX(-600px) skewX(-20deg) } to { transform: translateX(1900px) skewX(-20deg) } }
+@keyframes dash { to { stroke-dashoffset: -32 } }
+@keyframes blink { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.pulse { animation: pulse 3.2s ease-in-out infinite }
+.float { animation: float 6s ease-in-out infinite }
+.d1 { animation-delay: -1.5s } .d2 { animation-delay: -3s } .d3 { animation-delay: -4.5s }
+.sweep { animation: sweep 9s linear infinite }
+.flow { stroke-dasharray: 10 6; animation: dash 1.1s linear infinite }
+.blink { animation: blink 2.4s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+<rect x="1.5" y="1.5" width="243" height="49" rx="25" fill="#121814" stroke="#ff7ad9" stroke-opacity=".8" stroke-width="2"/>
+<rect x="23.3" y="19.3" width="13.3" height="13.3" rx="2" fill="none" stroke="#ff7ad9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M52.9 32Q52.4 32 51.9 31.7Q51.4 31.4 51.1 31Q50.8 30.5 50.8 29.9V23.3Q50.8 22.7 51.1 22.2Q51.4 21.8 51.9 21.5Q52.4 21.2 52.9 21.2H61.6V23.2H53.3Q53.1 23.2 53 23.3Q52.8 23.5 52.8 23.7V29.5Q52.8 29.7 53 29.9Q53.1 30 53.3 30H61.6V32ZM67.2 32Q66.7 32 66.2 31.7Q65.7 31.4 65.4 31Q65.1 30.5 65.1 29.9V23.3Q65.1 22.7 65.4 22.2Q65.7 21.8 66.2 21.5Q66.7 21.2 67.2 21.2H73.9Q74.4 21.2 74.9 21.5Q75.4 21.8 75.7 22.2Q75.9 22.7 75.9 23.3V29.9Q75.9 30.5 75.7 31Q75.4 31.4 74.9 31.7Q74.4 32 73.9 32ZM67.3 30H73.8Q73.8 30 73.9 30Q73.9 29.9 73.9 29.8V23.4Q73.9 23.3 73.9 23.2Q73.8 23.2 73.8 23.2H67.3Q67.2 23.2 67.2 23.2Q67.1 23.3 67.1 23.4V29.8Q67.1 29.9 67.2 30Q67.2 30 67.3 30ZM69.5 20.3 70.1 17.6H72.1L71.4 20.3ZM79.6 32V21.2H81.8L85.7 25.9L89.6 21.2H91.8V32H89.8V24.1L85.7 29L81.6 24.1V32ZM97.6 32Q97 32 96.5 31.7Q96 31.4 95.8 31Q95.5 30.5 95.5 29.9V23.3Q95.5 22.7 95.8 22.2Q96 21.8 96.5 21.5Q97 21.2 97.6 21.2H104.2Q104.8 21.2 105.2 21.5Q105.7 21.8 106 22.2Q106.3 22.7 106.3 23.3V29.9Q106.3 30.5 106 31Q105.7 31.4 105.2 31.7Q104.8 32 104.2 32ZM97.6 30H104.1Q104.2 30 104.2 30Q104.3 29.9 104.3 29.8V23.4Q104.3 23.3 104.2 23.2Q104.2 23.2 104.1 23.2H97.6Q97.6 23.2 97.5 23.2Q97.5 23.3 97.5 23.4V29.8Q97.5 29.9 97.5 30Q97.6 30 97.6 30ZM116.6 32V21.2H126.5V23.2H118.6V25.6H124.9V27.6H118.6V32ZM131.4 32Q130.9 32 130.4 31.7Q129.9 31.4 129.6 31Q129.3 30.5 129.3 29.9V21.2H131.3V29.8Q131.3 29.9 131.4 30Q131.4 30 131.5 30H138Q138 30 138.1 30Q138.1 29.9 138.1 29.8V21.2H140.1V29.9Q140.1 30.5 139.8 31Q139.6 31.4 139.1 31.7Q138.6 32 138 32H131.4ZM143.8 32V21.2H146L152.6 29.1V21.2H154.6V32H152.4L145.8 24.1V32ZM160.4 32Q159.8 32 159.3 31.7Q158.8 31.4 158.5 31Q158.3 30.5 158.3 29.9V23.3Q158.3 22.7 158.5 22.2Q158.8 21.8 159.3 21.5Q159.8 21.2 160.4 21.2H169V23.2H160.8Q160.5 23.2 160.4 23.3Q160.2 23.5 160.2 23.7V29.5Q160.2 29.7 160.4 29.9Q160.5 30 160.8 30H169V32ZM172.4 32V21.2H174.3V32ZM179.9 32Q179.3 32 178.8 31.7Q178.3 31.4 178.1 31Q177.8 30.5 177.8 29.9V23.3Q177.8 22.7 178.1 22.2Q178.3 21.8 178.8 21.5Q179.3 21.2 179.9 21.2H186.5Q187.1 21.2 187.5 21.5Q188 21.8 188.3 22.2Q188.6 22.7 188.6 23.3V29.9Q188.6 30.5 188.3 31Q188 31.4 187.5 31.7Q187.1 32 186.5 32ZM179.9 30H186.4Q186.5 30 186.5 30Q186.6 29.9 186.6 29.8V23.4Q186.6 23.3 186.5 23.2Q186.5 23.2 186.4 23.2H179.9Q179.9 23.2 179.8 23.2Q179.8 23.3 179.8 23.4V29.8Q179.8 29.9 179.8 30Q179.9 30 179.9 30ZM192.2 32V21.2H194.4L201 29.1V21.2H203V32H200.9L194.2 24.1V32ZM206.7 32V23.3Q206.7 22.7 207 22.2Q207.3 21.8 207.8 21.5Q208.3 21.2 208.8 21.2H215.4Q216 21.2 216.5 21.5Q217 21.8 217.2 22.2Q217.5 22.7 217.5 23.3V32H215.5V28.4H208.7V32H206.7ZM208.7 26.4H215.5V23.4Q215.5 23.3 215.5 23.2Q215.4 23.2 215.4 23.2H208.9Q208.8 23.2 208.8 23.2Q208.7 23.3 208.7 23.4V26.4Z" fill="#e3e6ea" />
+</svg>
