@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Salidas de compilación
+packaging/windows/build/
+obj/
+*.o
+*.obj
+
+# Editores / sistema
+.vscode/
+.idea/
+.cline/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Wheels descargados por crear_instalador.bat
+packaging/windows/wheels/

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Logo original de PSX2XBOX (desarrollado por raterito66): un disco gris de
+       la era de 32 bits que entra en un núcleo de energía verde neón. -->
+  <defs>
+    <radialGradient id="bg" cx="62%" cy="58%" r="75%">
+      <stop offset="0" stop-color="#16301a"/>
+      <stop offset="0.55" stop-color="#0b120c"/>
+      <stop offset="1" stop-color="#050706"/>
+    </radialGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9e9ec"/>
+      <stop offset="0.45" stop-color="#b9bcc4"/>
+      <stop offset="1" stop-color="#7d818c"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5e8a" stop-opacity="0.75"/>
+      <stop offset="0.3" stop-color="#ffd23f" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#3ee07a" stop-opacity="0.55"/>
+      <stop offset="0.8" stop-color="#4aa3ff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#b06bff" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#e9ffb8"/>
+      <stop offset="0.35" stop-color="#9dff2e"/>
+      <stop offset="0.8" stop-color="#36c20f"/>
+      <stop offset="1" stop-color="#1c7a06"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- fondo: placa redondeada oscura con borde verde -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#5cff2a" stroke-opacity="0.55" stroke-width="6"/>
+
+  <!-- cuatro puntos de color (guiño a los botones de la consola de 32 bits) -->
+  <g>
+    <circle cx="74" cy="76" r="11" fill="#3ddc97"/>
+    <circle cx="106" cy="76" r="11" fill="#ff4d5e"/>
+    <circle cx="138" cy="76" r="11" fill="#5b8cff"/>
+    <circle cx="170" cy="76" r="11" fill="#ff7ad9"/>
+  </g>
+
+  <!-- disco -->
+  <g filter="url(#soft)">
+    <circle cx="200" cy="258" r="138" fill="url(#disc)"/>
+    <circle cx="200" cy="258" r="138" fill="url(#rainbow)" opacity="0.55"/>
+    <circle cx="200" cy="258" r="112" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+    <circle cx="200" cy="258" r="88" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M 108 190 A 112 112 0 0 1 248 150" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="200" cy="258" r="44" fill="#3c4048"/>
+    <circle cx="200" cy="258" r="26" fill="#0b120c"/>
+  </g>
+
+  <!-- flujo de datos: líneas que salen del disco hacia el núcleo -->
+  <g stroke="#7dff3a" stroke-linecap="round" filter="url(#glow)">
+    <line x1="292" y1="214" x2="352" y2="214" stroke-width="8" stroke-opacity="0.9"/>
+    <line x1="306" y1="258" x2="352" y2="258" stroke-width="8" stroke-opacity="0.9"/>
+    <line x1="292" y1="302" x2="352" y2="302" stroke-width="8" stroke-opacity="0.9"/>
+  </g>
+
+  <!-- núcleo verde (hexágono) con chevron -->
+  <g filter="url(#glow)">
+    <polygon points="392,168 466,211 466,305 392,348 318,305 318,211" fill="url(#core)"/>
+  </g>
+  <polygon points="392,168 466,211 466,305 392,348 318,305 318,211" fill="none" stroke="#eaffc7" stroke-opacity="0.85" stroke-width="5"/>
+  <path d="M 366 214 L 418 258 L 366 302" fill="none" stroke="#0b1a08" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- leyenda inferior -->
+  <text x="256" y="452" text-anchor="middle" font-family="Orbitron, Arial Black, sans-serif" font-weight="900" font-size="50" letter-spacing="3">
+    <tspan fill="#d7d9de">PSX</tspan><tspan fill="#ff4d5e">2</tspan><tspan fill="#7dff3a">XBOX</tspan>
+  </text>
+</svg>

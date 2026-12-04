@@ -1,0 +1,82 @@
+PSX2XBOX 0.1.0 — Recompilador PlayStation → Xbox clásico
+Desarrollado por raterito66
+==========================================================
+
+QUÉ HACE
+--------
+1. Lee tu juego de PS1 (.cue/.bin, .iso, .img, .mdf/.mds, .ccd, .ecm, .pbp, .chd,
+   .zip o un .exe de PS1). No importa la región: NTSC-U, PAL o NTSC-J.
+   Sectores de 2048, 2336, 2352 y 2448 bytes (con subcanal).
+2. Analiza el código MIPS R3000A del juego y lo traduce a C.
+3. Lo compila para el Pentium III del Xbox con el compilador integrado
+   (LLVM/clang + nxdk) y genera:
+     - una carpeta lista para copiar al Xbox:
+         <Título>\default.xbe    el juego traducido
+         <Título>\disco.bin      los datos del CD (los lee la unidad de CD emulada)
+         <Título>\controles.ini  el mapeo del mando
+         <Título>\LEEME.txt
+       (memcard1.mcd y memcard2.mcd se crean al guardar la primera partida), y/o
+     - una ISO del Xbox (XISO) con ese mismo contenido. En la ISO las partidas se
+       guardan en E:\UDATA\PSX2XBOX\<ID del juego>, porque la ISO es de solo lectura.
+4. Opcional: extrae texturas (PNG), sonidos (WAV), audio XA (WAV) y música (MIDI).
+5. Opcional: lo envía a tu Xbox por FTP.
+
+CÓMO SE USA
+-----------
+1. Abre PSX2XBOX (menú Inicio o escritorio).
+2. Arrastra tu juego a la zona "Arrastra aquí tus juegos de PS1".
+3. Revisa la pestaña "Controles" si quieres cambiar los botones.
+4. En "Compilar" elige el formato (XBE, ISO o ambos) y pulsa COMPILAR PARA XBOX.
+   La app te preguntará en qué carpeta guardar los builds.
+5. Copia la carpeta del juego a E:\Games\ de tu Xbox, o usa "Enviar (FTP)".
+
+EN EL XBOX
+----------
+- Necesitas un Xbox con softmod o modchip y un dashboard con FTP
+  (UnleashX, XBMC, EvoX, Rocky5…).
+- Controles por defecto: A=✕  B=○  X=□  Y=△  Blanco=L1  Negro=R1  LT=L2  RT=R2
+  Back=Select  Start=Start. Cruceta y stick izquierdo = dirección.
+- Volver al dashboard: BACK + START + LT + RT a la vez.
+- controles.ini (en la carpeta del juego) se puede editar en el propio Xbox.
+- Memory cards: memcard1.mcd y memcard2.mcd en la carpeta del juego, formato .mcd
+  estándar (compatible con emuladores de PC). Al reenviar un juego por FTP las
+  memory cards que ya estén en el Xbox NO se sobrescriben.
+
+ESTADO DE LA VERSIÓN 0.1 (importante)
+-------------------------------------
+Funciona y está probado: lectura de todos los formatos de disco, traducción
+MIPS→C (verificada contra ejecución nativa), CPU, GTE (matemática 3D), GPU
+(polígonos, texturas, gouraud, semitransparencia), DMA, lector de
+CD-ROM (comandos de libcd, lectura de datos por puerto y por DMA3), mando,
+memory card, controles configurables, generación de XBE e ISO, y envío por FTP.
+
+Nuevo: en el Xbox la imagen ya no se dibuja por software en el Pentium III;
+la dibuja la GPU NV2A por hardware (runtime/gpu_nv2a.c). Esta parte todavía
+no se ha probado en una consola real.
+
+También nuevo: la BIOS integrada reparte las interrupciones como la original
+(VBlank, CD-ROM, DMA y timers llegan a libetc/libcd), con eventos, mando y
+memory card por la BIOS. Esto quita el bucle "CD_init: ... CD timeout" del arranque.
+
+También nuevo:
+- Videos STR (MDEC): las películas de introducción ya se ven. Antes la pantalla
+  quedaba con rayas verdes y moradas al terminar la primera imagen.
+- Mando con drivers propios del juego: se emula la señal /ACK del mando con su
+  interrupción. Antes algunos juegos decían "No Controller connected".
+- Corrección en la traducción MIPS→C: un salto indirecto dentro de una función
+  (p. ej. el sprintf de algunos juegos) dejaba la pila descolocada y el juego se
+  colgaba en "Loading". Hay que volver a convertir los juegos con esta versión.
+
+Todavía NO está: el sonido (SPU, pistas CD-DA y audio XA),
+los archivos del CD y de la memory card abiertos por la BIOS y, en la GPU,
+la comprobación del bit de máscara al dibujar. Por eso muchos
+juegos comerciales todavía no se ven ni suenan completos.
+
+Los juegos que cargan código adicional desde el CD (overlays) se ejecutan con el
+intérprete integrado en lugar del código recompilado.
+
+LEGAL
+-----
+Usa solo juegos (y BIOS, si la usas) extraídos de tus propias copias.
+No distribuyas los builds de juegos comerciales.
+PlayStation y Xbox son marcas de sus dueños; este proyecto no está afiliado a ellos.

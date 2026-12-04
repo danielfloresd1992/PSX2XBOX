@@ -1,0 +1,28 @@
+PSX2XBOX 0.1.0 — desarrollado por raterito66
+==============================================
+
+PSX2XBOX traduce el código de juegos de PlayStation a C y lo compila para el Xbox
+original. Úsalo solo con discos (y BIOS, si la usas) que hayas extraído de tus
+propias copias. No distribuyas los builds generados a partir de juegos comerciales.
+
+PlayStation es una marca de Sony Interactive Entertainment. Xbox es una marca de
+Microsoft. Este proyecto no está afiliado ni respaldado por ninguna de ellas.
+
+Componentes de terceros incluidos
+---------------------------------
+* LLVM / clang / lld (compilador) — Apache License 2.0 con excepciones LLVM.
+  https://llvm.org
+* nxdk (kit de desarrollo libre para Xbox) — MIT y otras licencias libres
+  (pdclib: CC0; SDL2: zlib; lwIP: BSD; libusbohci: MIT…). Ver toolchain\nxdk\LICENSES.
+  https://github.com/XboxDev/nxdk
+* cxbe y extract-xiso — licencias libres (ver sus repositorios dentro de nxdk).
+* Python 3.12 — Python Software Foundation License (python\LICENSE.txt).
+* Qt 6 y Qt for Python (PySide6) — GNU LGPL v3. Las librerías se incluyen como
+  DLL sin modificar y pueden reemplazarse. https://www.qt.io
+* Pillow — licencia MIT-CMU (HPND).
+* Fuente Orbitron — SIL Open Font License 1.1.
+
+La documentación técnica de psx-spx (Martin Korth / comunidad) se usó como
+referencia para la emulación del hardware.
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO.

@@ -1,0 +1,11 @@
+# Compila el runtime + código recompilado para PC (pruebas sin Xbox)
+# Uso: make -f Makefile.host RECOMP=<carpeta con recomp_*.c> OUT=<ejecutable>
+RT := $(dir $(lastword $(MAKEFILE_LIST)))
+RECOMP ?= recomp
+OUT ?= psx_host
+CC ?= cc
+CFLAGS ?= -O2 -g -w -fno-strict-aliasing
+SRCS := $(wildcard $(RT)*.c) $(wildcard $(RECOMP)/*.c)
+SRCS := $(filter-out $(RT)plat_xbox.c,$(SRCS))
+$(OUT): $(SRCS) $(RT)psxrt.h
+	$(CC) $(CFLAGS) -I$(RT) -I$(RECOMP) -o $@ $(SRCS)

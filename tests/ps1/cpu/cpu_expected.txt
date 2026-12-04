@@ -1,0 +1,7 @@
+== prueba de CPU ==
+aritmetica   76e86808
+mul/div      208b05a3
+memoria      b37316c7
+flujo        43ce5d47
+fib(18)      2584
+texto        hola|Z|  -42|ab  |3000000000

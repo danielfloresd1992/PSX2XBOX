@@ -1,0 +1,64 @@
+PSX2XBOX — notas para desarrolladores (desarrollado por raterito66)
+===================================================================
+
+Estructura
+----------
+psx2xbox/core/disc.py       Lectura de discos (CUE/BIN, ISO, IMG, MDF, CCD, ECM, PBP, CHD, ZIP, EXE) + ISO 9660
+psx2xbox/core/psxexe.py     Formato PS-X EXE
+psx2xbox/core/mips.py       Decodificador/desensamblador MIPS R3000A
+psx2xbox/core/analyzer.py   Descubrimiento de funciones, tablas de saltos (también con la base en un
+                            registro cargado antes, p. ej. en el prólogo) y punteros a función
+psx2xbox/core/codegen.py    Generador de C (delay slots, load delay, llamadas, despacho dinámico).
+                            Un salto a un destino desconocido sigue en el intérprete con
+                            psx_jump(t, ra0) hasta el retorno real de la función (ra0 = R(31)
+                            de entrada), nunca hasta el R(31) actual: tras una llamada interna
+                            ese R(31) apunta dentro de la función y cortaría antes del epílogo
+psx2xbox/core/assets.py     TIM→PNG, VAG/VAB→WAV, XA→WAV, SEQ→MIDI
+psx2xbox/core/toolchain.py  Compilación sin make: clang → lld-link → cxbe → extract-xiso
+psx2xbox/core/project.py    Flujo completo y controles.ini
+psx2xbox/core/ftp.py        Envío al Xbox por FTP
+psx2xbox/gui/               Interfaz (PySide6), tema, pantalla de arranque
+runtime/                    Runtime en C que corre en el Xbox:
+   psxrt.h      estado de CPU, memoria con tabla de páginas, macros del código generado
+   cpu.c        despacho de llamadas, COP0, excepciones, arranque
+   interp.c     intérprete de respaldo (overlays, código automodificable)
+   mem.c        mapa de memoria, protección de páginas de código
+   gte.c        GTE completo (división UNR, saturaciones, FLAG)
+   gpu.c        GPU de PS1: decodifica los comandos GP0/GP1 y llama al backend (gpu_backend.h)
+   gpu_nv2a.c   backend del Xbox: dibuja con la GPU NV2A por hardware (pbkit); VRAM 1024x512
+                como superficie de video, caché de texturas, mezcla y combiners de la NV2A
+   gpu_soft.c   backend por software, solo para las pruebas en PC (allí no hay NV2A)
+   hw.c         IRQ, DMA (registros de 8/16/32 bits, DICR con su bit 31), timers con sus IRQ,
+                VBlank 50/60 Hz, SIO0 (mando + memory card, pulso /ACK con IRQ 7 y JOY_STAT
+                bit 7 solo durante el pulso), stub de SPU
+   cdrom.c      unidad de CD-ROM: comandos de libcd, lee disco.bin (2352/2048) por puerto y DMA3
+   mdec.c       MDEC: descompresión de los videos STR (RLE, IDCT, YUV->RGB 15/24 bits) por
+                puerto y DMA0/DMA1
+   bios_hle.c   BIOS en C: funciones A0/B0/C0 (printf, memcpy, malloc…) y kernel: reparto de IRQ
+                (SysEnqIntRP, HookEntryInt/ReturnFromException, manejador en 0xC80), eventos,
+                InitPad y memory card por la BIOS
+   config.c     controles.ini y memory cards .mcd
+   plat_xbox.c  video/mando/tiempo en el Xbox (nxdk)
+   plat_host.c  versión para PC usada en las pruebas
+tests/                      Programas de PS1 propios, disco de prueba y batería de pruebas
+packaging/windows/          Lanzador, instalador NSIS y script de empaquetado
+
+Pruebas
+-------
+python tests/run_tests.py   (Linux, con clang/lld y nxdk; ver el script)
+
+Build de PC (plat_host.c) para depurar un juego sin el Xbox, variables de entorno:
+  PSX_DISC=disco.bin          imagen del disco
+  PSX_FRAMES=N                parar tras N fotogramas (por defecto 600)
+  PSX_DUMP=prefijo            guardar fotogramas PPM; PSX_DUMP_EVERY=N cada N fotogramas
+  PSX_BUTTONS=máscara         botones del Xbox pulsados todo el tiempo (bits XB_* de psxrt.h)
+  PSX_PRESS=m@f+n,...         pulsaciones programadas: botones m del fotograma f al f+n-1,
+                              p. ej. PSX_PRESS=0x100@2550+8 pulsa START (XB_START = bit 8)
+  PSX_INTERP=1                ejecutar todo con el intérprete (comparar con el recompilado)
+
+Próximas fases
+--------------
+1. CD-ROM: audio CD-DA y XA-ADPCM (hoy esos sectores se saltan).
+2. SPU (24 voces ADPCM + reverb) con salida de audio del Xbox.
+3. Kernel: archivos por la BIOS (open/read "cdrom:" y "bu00:"), hilos, _bu_init (A0:70).
+4. GPU NV2A: bit de máscara al dibujar (E6 bit 1) con stencil y copias VRAM->VRAM en la GPU.
